@@ -66,6 +66,15 @@ h2{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy);font-weight:8
 .card .for{margin-top:auto;background:var(--lav-l);border-radius:12px;padding:10px 12px;font-size:14px}
 .card .for b{color:var(--navy)}
 
+/* about */
+.about{background:var(--lav-l)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-txt p{font-size:17px;color:var(--mut);margin:0 0 14px}
+.about-txt .btn{margin-top:10px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaic img{width:100%;height:230px;object-fit:cover;border-radius:18px;box-shadow:0 6px 20px #3e42651f}
+.mosaic img:nth-child(2),.mosaic img:nth-child(4){object-position:center 30%}
+
 /* 3. steps */
 .steps{background:#fff}
 .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
@@ -135,7 +144,8 @@ footer .btn{margin-bottom:16px}
 .wa svg{width:32px;height:32px;fill:#fff}
 
 @media (max-width:820px){
- .hero-grid,.loc-grid{grid-template-columns:1fr}
+ .hero-grid,.loc-grid,.about-grid{grid-template-columns:1fr}
+ .mosaic img{height:170px}
  .portrait{max-width:260px;margin:0 auto;order:-1}
  .hero{text-align:center}.hero .cta,.badges{justify-content:center}.hero p{margin-inline:auto}
  .hero h1{font-size:34px}
@@ -160,7 +170,7 @@ footer .btn{margin-bottom:16px}
  ],
  "description": "ספורטתרפיה, שיקום טניסאים וטיפול בכאבים אורטופדיים בחולון",
  "url": "https://yambruhin-dotcom.github.io/tor/",
- "image": "https://yambruhin-dotcom.github.io/tor/img/yam.jpg",
+ "image": "https://yambruhin-dotcom.github.io/tor/img/yam2.jpg",
  "logo": "https://yambruhin-dotcom.github.io/tor/img/symbol.png",
  "telephone": "+972-54-316-6145",
  "address": {
@@ -249,7 +259,7 @@ footer .btn{margin-bottom:16px}
     </div>
     <div class="badges"><div>ספורטתרפיסט</div><div>שחקן טניס 14 שנה</div><div>חדר כושר שיקומי בקליניקה</div></div>
    </div>
-   <div class="portrait"><img src="img/yam.jpg" alt="ים ברוכין"></div>
+   <div class="portrait"><img src="img/yam2.jpg" alt="ים ברוכין"></div>
   </div>
  </div>
 </header>
@@ -284,6 +294,24 @@ footer .btn{margin-bottom:16px}
     <ul><li>חיזוק ויציבות מותאמים לפציעה</li><li>חזרה הדרגתית ובטוחה לספורט</li><li>תוכנית אימון אישית להמשך</li></ul>
     <div class="for"><b>מתאים ל:</b> סוף תהליך שיקום, מניעת פציעות חוזרות, ושיפור ביצועים על המגרש.</div>
    </div>
+  </div>
+ </div>
+</section>
+
+<!-- על ים -->
+<section class="about">
+ <div class="wrap about-grid">
+  <div class="about-txt">
+   <h2>מכיר את המגרש מבפנים</h2>
+   <p>אני ים ברוכין, ספורטתרפיסט ושחקן טניס כבר 14 שנה. אני יודע בדיוק איך מרגישים כתף אחרי סט ארוך, מרפק שלא נותן להגיש או ברך שלא סוגרת תנועה.</p>
+   <p>בגלל זה הטיפול אצלי לא נגמר על המיטה: מאבחנים את מקור הכאב, מטפלים בו, ובונים יחד בחדר הכושר השיקומי את הכוח והיציבות שמחזירים אותך למגרש ולשגרה.</p>
+   <a class="btn" href="https://customers.dibs-app.com/business-page/6979bacf34e0f45fa5e9a0f6">לקביעת תור ◂</a>
+  </div>
+  <div class="mosaic">
+   <img src="img/ab-tennis1.jpg" alt="ים ברוכין משחק טניס" loading="lazy">
+   <img src="img/ab-gym1.jpg" alt="אימון בחדר הכושר השיקומי" loading="lazy">
+   <img src="img/ab-tennis2.jpg" alt="ים ברוכין מגיש" loading="lazy">
+   <img src="img/ab-gym2.jpg" alt="תרגיל יציבות בחדר הכושר" loading="lazy">
   </div>
  </div>
 </section>
