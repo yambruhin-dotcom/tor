@@ -121,6 +121,9 @@ details p{margin:10px 0 0;color:var(--mut)}
 .loc .sub{opacity:.8;margin:0 0 22px}
 .nav-btns{display:flex;gap:12px;flex-wrap:wrap}
 .nav-btns a{background:#fff;color:var(--navy);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.hours{background:#ffffff14;border-radius:14px;padding:12px 16px;margin:0 0 22px;max-width:340px}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.hours b{font-weight:700}
 .loc iframe{width:100%;height:280px;border:0;border-radius:18px}
 
 footer{background:var(--navy-d);color:#fff9;text-align:center;padding:26px 20px 90px;font-size:14px}
@@ -202,6 +205,26 @@ footer .btn{margin-bottom:16px}
     "@type": "Service",
     "name": "אימון שיקומי אישי"
    }
+  }
+ ],
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "opens": "07:00",
+   "closes": "19:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Friday",
+   "opens": "07:00",
+   "closes": "14:30"
   }
  ]
 }
@@ -339,6 +362,11 @@ footer .btn{margin-bottom:16px}
    <h2>איך מגיעים</h2>
    <div class="addr">הכישור 30, קומה 8, חולון</div>
    <p class="sub">מגדל Worker</p>
+   <div class="hours">
+    <div><span>ראשון - חמישי</span><b>07:00 - 19:00</b></div>
+    <div><span>שישי</span><b>07:00 - 14:30</b></div>
+    <div><span>שבת</span><b>סגור</b></div>
+   </div>
    <div class="nav-btns">
     <a href="https://waze.com/ul?ll=32.0042649%2C34.8021981&navigate=yes">ניווט עם Waze</a>
     <a href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%9B%D7%99%D7%A9%D7%95%D7%A8%2030%2C%20%D7%97%D7%95%D7%9C%D7%95%D7%9F">Google Maps</a>
