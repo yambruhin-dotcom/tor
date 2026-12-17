@@ -51,7 +51,16 @@ h2{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy);font-weight:8
 .hero h1 span{color:var(--lav)}
 .hero p{font-size:19px;opacity:.9;margin:0 0 28px;max-width:30em}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.portrait{position:relative;display:flex;align-items:flex-end;justify-content:center;max-width:360px;margin:0 auto}
+.portrait{position:relative;display:flex;align-items:flex-end;justify-content:center;max-width:440px;margin:0 auto}
+.portrait:before{content:"";position:absolute;inset:8% -6% 0;background:radial-gradient(closest-side,#9FA4DB55,#9FA4DB22 60%,transparent);pointer-events:none}
+.portrait:after{content:"";position:absolute;inset:4% 0 10%;background:url(img/symbol.png) center/80% no-repeat;opacity:.09;pointer-events:none}
+.portrait img{z-index:1}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:#ffffffee;color:var(--navy-d);font-weight:700;font-size:14.5px;padding:10px 14px;border-radius:14px;box-shadow:0 10px 26px #0004;white-space:nowrap;animation:float 5s ease-in-out infinite}
+.chip span{font-size:20px}
+.chip.c1{top:30%;right:-14%}
+.chip.c2{bottom:20%;left:-6%;animation-delay:-2.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}}
 .portrait img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 12px 22px #0005);-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,transparent 100%)}
 .badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:14px;opacity:.85}
 .badges div:before{content:"✓ ";color:var(--lav);font-weight:800}
@@ -148,7 +157,9 @@ footer .btn{margin-bottom:16px}
 @media (max-width:820px){
  .hero-grid,.loc-grid,.about-grid{grid-template-columns:1fr}
  .mosaic img{height:170px}
- .portrait{max-width:230px;margin:0 auto;order:-1}
+ .portrait{max-width:300px;margin:0 auto;order:-1}
+ .chip{font-size:12.5px;padding:7px 10px}.chip span{font-size:16px}
+ .chip.c1{right:-18%}.chip.c2{left:-14%}
  .hero{text-align:center}.hero .cta,.badges{justify-content:center}.hero p{margin-inline:auto}
  .hero h1{font-size:34px}
  .cards,.step-grid,.quotes{grid-template-columns:1fr}
@@ -286,7 +297,7 @@ footer .btn{margin-bottom:16px}
     </div>
     <div class="badges"><div>ספורטתרפיסט</div><div>20 שנה בענף הטניס</div><div>חדר כושר שיקומי בקליניקה</div></div>
    </div>
-   <div class="portrait"><img src="img/yam-cut.webp" alt="ים ברוכין" width="700" height="831"></div>
+   <div class="portrait"><img src="img/yam-cut.webp" alt="ים ברוכין" width="700" height="831"><div class="chip c1"><span>🎾</span>מתמחה בשיקום טניסאים</div><div class="chip c2"><span>📍</span>מגדל Worker, חולון</div></div>
   </div>
  </div>
 </header>
