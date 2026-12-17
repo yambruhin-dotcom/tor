@@ -36,7 +36,8 @@ h2{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy);font-weight:8
 
 /* 1. hero */
 .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-d) 100%);color:#fff;padding:28px 0 56px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;background:url(img/symbol.png) center/contain no-repeat;opacity:.06}
+.hero:before{content:"";position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;background:url(img/symbol.png) center/contain no-repeat;opacity:.06;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:1px;direction:ltr}
 .brand img{height:34px}
@@ -89,6 +90,11 @@ h2{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy);font-weight:8
 .q p{margin:0 0 12px;font-size:16px}
 .q .who{font-size:14px;color:var(--mut)}
 .q.todo{border:2px dashed #e0a800;background:#fffbea}
+
+/* mid cta */
+.midcta{background:var(--navy);color:#fff;text-align:center;padding:44px 0}
+.midcta h2{color:#fff;margin-bottom:6px}
+.midcta p{opacity:.85;margin:0 0 22px;font-size:17px}
 
 /* 5. gallery */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -225,6 +231,15 @@ footer .btn{margin-bottom:16px}
    <div class="track" id="track"><div class="slide"><img src="img/t01.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t03.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t04.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t05.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t06.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t07.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t08.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t09.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t10.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t11.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t12.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t13.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t14.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t15.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t16.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div><div class="slide"><img src="img/t17.jpg" alt="הודעת המלצה ממטופל" loading="lazy"></div></div>
    <button class="arr next" aria-label="הבא">&#8249;</button>
   </div>
+ </div>
+</section>
+
+<!-- קריאה לפעולה באמצע העמוד -->
+<section class="midcta">
+ <div class="wrap">
+  <h2>רוצה להיות ההצלחה הבאה?</h2>
+  <p>קובעים תור אונליין בכמה שניות - בוחרים טיפול, יום ושעה</p>
+  <a class="btn" href="https://customers.dibs-app.com/business-page/6979bacf34e0f45fa5e9a0f6">לקביעת תור ◂</a>
  </div>
 </section>
 
