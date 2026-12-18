@@ -1,7 +1,7 @@
 /* THERAFIX - shared: accessibility menu, consent + analytics (GA4 / Meta Pixel), click tracking */
 (function(){
-var GA_ID = '';      // Google Analytics 4, e.g. 'G-XXXXXXXXXX'
-var PX_ID = '';      // Meta Pixel, e.g. '1234567890'
+var GA_ID = 'G-QP5V80DVWT';      // Google Analytics 4, e.g. 'G-XXXXXXXXXX'
+var PX_ID = '1818220848685073';      // Meta Pixel, e.g. '1234567890'
 
 var d=document, root=d.documentElement, LS=window.localStorage;
 function get(k){try{return LS.getItem(k)}catch(e){return null}}
