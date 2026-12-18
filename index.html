@@ -287,6 +287,15 @@ section[id],header[id]{scroll-margin-top:84px}
  .methods{grid-template-columns:1fr 1fr}.methods span{font-size:13.5px;padding:8px 9px;gap:8px}.methods em{width:28px;height:28px;font-size:15px}
 }
 @media (max-width:420px){.nb-brand span{display:none}.hrs .lng{display:none}}
+
+/* about: single photo half + methods full width */
+.about-grid{align-items:stretch}
+.about-txt{display:flex;flex-direction:column;justify-content:center}
+.about-txt .btn{align-self:flex-start}
+.about-photo{display:block;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #3e426533;min-height:420px}
+.about-photo img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;object-position:62% 30%;border-radius:0;box-shadow:none}
+.about .methods{grid-template-columns:repeat(4,1fr);margin:32px 0 0}
+@media (max-width:820px){.about-photo{min-height:0;aspect-ratio:1/1;order:-1}.about-photo img{object-position:90% 30%}.about .methods{grid-template-columns:1fr 1fr;margin-top:24px}.about-txt .btn{align-self:center}}
 </style>
 <script type="application/ld+json">
 {
@@ -482,25 +491,22 @@ section[id],header[id]{scroll-margin-top:84px}
 
 <!-- על ים -->
 <section class="about" id="about">
- <div class="wrap about-grid">
+ <div class="wrap">
+ <div class="about-grid">
   <div class="about-txt">
    <div class="eyebrow start">קצת עליי</div>
    <h2>מכיר את המגרש מבפנים</h2>
    <p>אני ים ברוכין, ספורטתרפיסט, ו-20 שנה בענף הטניס. אני מכיר מקרוב את הכאבים שמוציאים שחקנים מהמגרש: כתף שמתעייפת אחרי סט ארוך, מרפק שכואב בכל הגשה, ברך שלא נותנת לזוז בחופשיות. אני מבין לא רק מה כואב לך, אלא גם מה המשחק דורש מהגוף שלך.</p>
    <p>בגלל זה הטיפול אצלי לא נגמר על המיטה: מאבחנים את מקור הכאב, מטפלים בו, ובונים יחד בחדר הכושר השיקומי את הכוח והיציבות שמחזירים אותך למגרש ולשגרה.</p>
-   <div class="methods">
-    <span><em>🤲</em>טכניקות מנואליות</span><span><em>🦴</em>טכניקות אוסטאופתיות</span>
-    <span><em>🎯</em>דיקור יפני אורתופדי</span><span><em>📍</em>דיקור סיני</span>
-    <span><em>⭕</em>כוסות רוח</span><span><em>⚡</em>TENS</span>
-    <span><em>🏋️</em>אימון שיקומי</span><span><em>🏠</em>תוכנית לבית</span>
-   </div>
    <a class="btn" href="https://customers.dibs-app.com/business-page/6979bacf34e0f45fa5e9a0f6">לקביעת תור ◂</a>
   </div>
-  <div class="mosaic">
-   <img src="img/ab-tennis1.jpg" alt="ים ברוכין משחק טניס" loading="lazy">
-   <img src="img/ab-gym1.jpg" alt="אימון בחדר הכושר השיקומי" loading="lazy">
-   <img src="img/ab-tennis2.jpg" alt="ים ברוכין מגיש" loading="lazy">
-   <img src="img/room.jpg" alt="חדר הטיפולים בקליניקה" loading="lazy">
+  <div class="mosaic about-photo"><img src="img/ab-tennis1.jpg" alt="ים ברוכין רץ לסלייס על מגרש הטניס" loading="lazy"></div>
+ </div>
+  <div class="methods">
+   <span><em>🤲</em>טכניקות מנואליות</span><span><em>🦴</em>טכניקות אוסטאופתיות</span>
+   <span><em>🎯</em>דיקור יפני אורתופדי</span><span><em>📍</em>דיקור סיני</span>
+   <span><em>⭕</em>כוסות רוח</span><span><em>⚡</em>TENS</span>
+   <span><em>🏋️</em>אימון שיקומי</span><span><em>🏠</em>תוכנית לבית</span>
   </div>
  </div>
 </section>
