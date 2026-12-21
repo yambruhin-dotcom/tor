@@ -51,6 +51,7 @@
 .opts.multi button{display:flex;align-items:center;gap:10px}
 .opts.multi button:before{content:"";flex:none;width:20px;height:20px;border:2px solid #b9bce0;border-radius:6px;background:#fff}
 .opts.multi button[aria-pressed=true]:before{content:"✓";background:var(--navy);border-color:var(--navy);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}
+.qdetail[hidden]{display:none}
 .qdetail{margin:14px 0 0}.qdetail span{font-weight:600;font-size:15px}
 .qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .qnav .back{font:inherit;background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px}
@@ -130,7 +131,7 @@ main{padding:0}
   <div class="txt">
    <span class="tag">🎾 טיפול בפציעות טניס</span>
    <h1 id="h1">פציעת טניס <span>שלא עוזבת?</span></h1>
-   <p id="sub">מרפק, כתף, ברך, גב או שורש כף היד: אני מכיר את הפציעות האלה מבפנים, כשחקן וכמטפל. נחים, זה נרגע, חוזרים למגרש, ותוך זמן קצר הכאב שוב שם. זה לא מזל רע. יש לזה סיבה, ואפשר לשבור את הלופ.</p>
+   <p id="sub">מרפק, כתף, גב, ירך, ברך, קרסול או שורש כף היד: אני מכיר את הפציעות האלה מבפנים, כשחקן וכמטפל. נחים, זה נרגע, חוזרים למגרש, ותוך זמן קצר הכאב שוב שם. זה לא מזל רע. יש לזה סיבה, ואפשר לשבור את הלופ.</p>
    <div class="cta"><a class="btn" href="#about">איך אני יכול לעזור ▾</a></div>
    <div class="mini"><div><b>מקום 2</b>בארץ בטניס</div><div><b>20 שנה</b>על המגרש</div><div><b>1000+</b>מטופלים</div></div>
   </div>
@@ -145,7 +146,7 @@ main{padding:0}
   <p>אז אני יודע איך זה נראה מהצד של השחקן:</p>
   <ul class="loop" id="loop">
    <li>מחממים חצי שעה, רק כדי שהכאב "ייפתח"</li>
-   <li>מוותרים על המכה החזקה, כי מפחדים שזה יתפוס</li>
+   <li>מוותרים על המכה החזקה, כי מפחדים שהכאב יחמיר</li>
    <li>חושבים על הגוף במקום על הכדור</li>
    <li>נחים שבועיים, חוזרים, ואחרי שלושה משחקים זה שוב שם</li>
   </ul>
@@ -276,7 +277,7 @@ var GUIDE = { 'מרפק':'https://youtu.be/2hl6v1ALYL0', 'כתף':'https://youtu
 var AREA_OF = { elbow:'מרפק', shoulder:'כתף', knee:'ברך' };
 
 var Q = [
- {k:'area', t:'איפה זה תופס אתכם?', o:['מרפק','כתף','ברך','גב','שורש כף היד','קרסול','אחר']},
+ {k:'area', t:'איפה כואב לכם?', other:'אחר', otherT:'איפה בדיוק?', otherP:'למשל: כף הרגל, הצוואר, או שני מקומות', o:['מרפק','כתף','גב','ירך','ברך','קרסול','שורש כף היד','אחר']},
  {k:'duration', t:'כמה זמן זה איתכם?', o:['פחות משבועיים','2-6 שבועות','6 שבועות עד חצי שנה','יותר מחצי שנה']},
  {k:'impact', t:'מה זה עושה לטניס שלכם?', o:['הפסקתי לשחק בגלל זה','משחק, אבל עם כאב','כואב בעיקר אחרי משחק','אני לא משחק טניס']},
  {k:'level', t:'איך הייתם מגדירים את עצמכם על המגרש?', o:['מתחיל','חובבן, משחק באופן קבוע','ליגה או תחרותי','שחקן נוער (הורה ממלא)']},
@@ -310,10 +311,12 @@ function render(){
  var sel = A[q.k];
  stepsEl.innerHTML = '<div class="qstep"><h3>'+esc(q.t)+'</h3>'+(q.h?'<p class="hint">'+esc(q.h)+'</p>':'<p class="hint">&nbsp;</p>')+
   '<div class="opts'+(q.m?' multi':'')+'">'+q.o.map(function(o){var on = q.m ? (sel||[]).indexOf(o)>-1 : sel===o; return '<button type="button" aria-pressed="'+on+'">'+esc(o)+'</button>'}).join('')+'</div>'+
+  (q.other ? '<label class="fld qdetail" id="q_otherbox"'+(sel===q.other?'':' hidden')+'><span>'+esc(q.otherT)+'</span><textarea id="q_other" rows="2" placeholder="'+esc(q.otherP)+'">'+esc(A[q.k+'Other']||'')+'</textarea></label>' : '')+
   (q.detail ? '<label class="fld qdetail"><span>'+esc(q.detail)+'</span><textarea id="q_detail" rows="3" placeholder="למשל: 6 טיפולי פיזיותרפיה לפני שנה, עזר לחודש ואז חזר">'+esc(A[q.k+'Note']||'')+'</textarea></label>' : '')+'</div>';
  var qd = document.getElementById('q_detail'); if (qd) qd.oninput = function(){ A[q.k+'Note'] = this.value.trim(); };
+ var qo = document.getElementById('q_other'); if (qo) qo.oninput = function(){ A[q.k+'Other'] = this.value.trim(); };
  next.textContent = 'המשך ◂';
- next.style.display = q.m ? '' : 'none';
+ next.style.display = (q.m || (q.other && sel===q.other)) ? '' : 'none';
  next.disabled = q.m ? !(sel && sel.length) : false;
  stepsEl.querySelector('.opts').onclick = function(e){
   var b = e.target.closest('button'); if(!b) return; var v = b.textContent;
@@ -323,7 +326,10 @@ function render(){
    else { arr = arr.filter(function(x){return x!==q.none}); var j = arr.indexOf(v); if (j>-1) arr.splice(j,1); else arr.push(v); }
    A[q.k] = arr; this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', arr.indexOf(x.textContent)>-1)});
    next.disabled = !arr.length;
-  } else { A[q.k] = v; b.setAttribute('aria-pressed','true'); setTimeout(go, 180); }
+  } else if (q.other && v === q.other) {
+   A[q.k] = v; this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x===b)});
+   document.getElementById('q_otherbox').hidden = false; next.style.display = ''; next.disabled = false; document.getElementById('q_other').focus();
+  } else { A[q.k] = v; delete A[q.k+'Other']; b.setAttribute('aria-pressed','true'); setTimeout(go, 180); }
  };
 }
 function go(){ if (i===0 && window.track) track('quiz_start',{p:P}); i++; render(); document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'}); }
@@ -336,9 +342,10 @@ function tier(){
  if (A.impact==='אני לא משחק טניס' || A.city==='רחוק יותר' || A.when==='רק בודק אפשרויות') return 'B';
  return 'A';
 }
+function areaTxt(){ return A.area==='אחר' && A.areaOther ? 'אחר: '+A.areaOther : A.area; }
 function summary(){
  return 'היי ים, מילאתי את השאלון באתר 🎾\n'+
-  'אזור: '+A.area+' | כמה זמן: '+A.duration+'\n'+
+  'אזור: '+areaTxt()+' | כמה זמן: '+A.duration+'\n'+
   'טניס: '+A.impact+' | רמה: '+A.level+' | '+A.freq+' בשבוע\n'+
   'ניסיתי: '+(A.tried||[]).join(', ')+(A.triedNote?' ('+A.triedNote+')':'')+'\n'+
   'גר ב: '+A.city+' | להתחיל: '+A.when+(A.note?'\nהערה: '+A.note:'');
@@ -359,7 +366,7 @@ function submit(){
  if (!document.getElementById('f_ok').checked) { err.textContent = 'צריך לסמן את האישור לשמירת הפרטים'; return; }
  err.textContent = ''; next.disabled = true; next.textContent = 'שולח...';
  var T = tier();
- var data = Object.assign({}, A, { tried:(A.tried||[]).join(', '), flags:(A.flags||[]).join(', '), tier:T, page:P||'general',
+ var data = Object.assign({}, A, { area:areaTxt(), tried:(A.tried||[]).join(', '), flags:(A.flags||[]).join(', '), tier:T, page:P||'general',
   utm_source:qs.get('utm_source')||'', utm_campaign:qs.get('utm_campaign')||'', utm_content:qs.get('utm_content')||'', fbclid:qs.get('fbclid')?'1':'' });
  try { if (window.track) { track('lead_submit',{tier:T,area:A.area}); if (window.fbq) { fbq('track','Lead',{content_name:A.area}); if (T==='A') fbq('trackCustom','QualifiedLead',{area:A.area}); } } } catch(e){}
  var waLink = 'https://wa.me/'+WA+'?text='+encodeURIComponent(summary());
