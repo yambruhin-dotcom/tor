@@ -306,7 +306,6 @@ var Q = [
  {k:'level', t:'איך הייתם מגדירים את עצמכם על המגרש?', o:['מתחיל','חובבן, משחק באופן קבוע','ליגה או תחרותי','שחקן נוער (הורה ממלא)']},
  {k:'freq', t:'כמה פעמים בשבוע אתם משחקים (או שיחקתם לפני זה)?', o:['פחות מפעם בשבוע','פעם בשבוע','2-3 פעמים','4 פעמים ומעלה']},
  {k:'tried', t:'מה כבר ניסיתם?', h:'אפשר לסמן כמה תשובות', m:1, detail:'רוצים לפרט? מה ניסיתם, כמה זמן, ומה עזר ומה לא (לא חובה)', o:['עוד לא ניסיתי כלום','מנוחה','פיזיותרפיה','זריקה','כדורים נגד כאב','טיפול אחר']},
- {k:'flags', t:'משהו מאלה נכון לגביכם?', h:'חשוב לי לוודא שזה בטוח. אפשר לבחור כמה', m:1, none:'אף אחד מאלה', o:['זה התחיל אחרי נפילה או מכה','יש נפיחות משמעותית או חום באזור','יש נימול או חולשה שיורדים לאצבעות','כאב חזק בלילה ובמנוחה','אף אחד מאלה']},
  {k:'city', t:'מאיפה אתם?', o:['חולון או בת ים','ראשון לציון','תל אביב, רמת גן או גבעתיים','שאר גוש דן והשפלה','רחוק יותר']},
  {k:'when', t:'מתי הייתם רוצים להתחיל לטפל בזה?', o:['השבוע','בשבועיים הקרובים','רק בודק אפשרויות']},
  {k:'contact', form:1}
@@ -360,8 +359,6 @@ back.onclick = function(){ if(i>0){ i--; render(); } };
 next.onclick = function(){ if (Q[i].form) submit(); else go(); };
 
 function tier(){
- var flags = (A.flags||[]).filter(function(x){return x!=='אף אחד מאלה'});
- if (flags.length) return 'R';
  if (A.impact==='אני לא משחק טניס' || A.city==='רחוק יותר' || A.when==='רק בודק אפשרויות') return 'B';
  return 'A';
 }
@@ -389,7 +386,7 @@ function submit(){
  if (!document.getElementById('f_ok').checked) { err.textContent = 'צריך לסמן את האישור לשמירת הפרטים'; return; }
  err.textContent = ''; next.disabled = true; next.textContent = 'שולח...';
  var T = tier();
- var data = Object.assign({}, A, { area:areaTxt(), tried:(A.tried||[]).join(', '), flags:(A.flags||[]).join(', '), tier:T, page:P||'general',
+ var data = Object.assign({}, A, { area:areaTxt(), tried:(A.tried||[]).join(', '), tier:T, page:P||'general',
   utm_source:qs.get('utm_source')||'', utm_campaign:qs.get('utm_campaign')||'', utm_content:qs.get('utm_content')||'', fbclid:qs.get('fbclid')?'1':'' });
  try { if (window.track) { track('lead_submit',{tier:T,area:A.area}); if (window.fbq) { fbq('track','Lead',{content_name:A.area}); if (T==='A') fbq('trackCustom','QualifiedLead',{area:A.area}); } } } catch(e){}
  var waLink = 'https://wa.me/'+WA+'?text='+encodeURIComponent(summary());
