@@ -9,7 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ים ברוכין">
 <meta property="og:title" content="פציעת טניס שלא עוזבת? בואו נבין למה">
-<meta property="og:image" content="https://yambruhin-dotcom.github.io/tor/preview3.jpg">
+<meta property="og:description" content="ים ברוכין, ספורטתרפיסט לטניסאים בחולון. הדרכות לפי סוג הפציעה ושאלון התאמה קצר.">
+<meta property="og:image" content="https://yambruhin-dotcom.github.io/tor/img/preview-injury.jpg">
 <meta name="theme-color" content="#3E4265">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,14 +151,14 @@ main{padding:0}
   <div class="txt">
    <span class="tag">🎾 טיפול בפציעות טניס</span>
    <h1 id="h1">פציעת טניס <span>שלא עוזבת?</span></h1>
-   <p id="sub">מרפק, כתף, גב, ירך, ברך, קרסול או שורש כף היד: אני מכיר את הפציעות האלה מבפנים, כשחקן וכמטפל. נחים, זה נרגע, חוזרים למגרש, ותוך זמן קצר הכאב שוב שם. זה לא מזל רע. יש לזה סיבה, ואפשר לשבור את הלופ.</p>
+   <p id="sub">מרפק, כתף, גב, ירך, ברך, קרסול או שורש כף היד. נחים, זה נרגע, חוזרים למגרש, ותוך זמן קצר הכאב שוב שם. אני מכיר את זה מבפנים, כשחקן וכמטפל: זה לא מזל רע, יש לזה סיבה, ואפשר לשבור את הלופ.</p>
    <div class="cta"><a class="btn" href="#about">איך אני יכול לעזור ▾</a></div>
    <div class="mini"><div><b>20 שנה</b>על המגרש</div><div><b>1000+</b>מטופלים</div></div>
   </div>
   <img src="img/yam-cut.webp" alt="ים ברוכין">
  </div>
 </header>
-<div class="flow"><ol aria-label="איך זה עובד"><li>קוראים כמה דקות</li><li><a href="#quiz">שאלון התאמה קצר</a></li><li>אני חוזר אליכם</li></ol></div>
+<div class="flow"><ol aria-label="איך זה עובד"><li>מבינים למה זה חוזר</li><li><a href="#quiz">עונים על שאלון קצר</a></li><li>אני חוזר אליכם אישית</li></ol></div>
 
 <main id="content">
 <section class="band l" id="about"><div class="wrap">
@@ -173,11 +174,12 @@ main{padding:0}
   <p class="punch">הכאב הוא לא הבעיה היחידה. הבעיה היא שהתרגלתם אליו.</p>
 </div></section>
 <section class="band d"><div class="wrap">
-  <h2><span class="ic" aria-hidden="true">🔁</span>למה זה חוזר (ומה אף אחד לא בודק)</h2>
+  <h2><span class="ic" aria-hidden="true">🔁</span>למה זה חוזר, ולמה טניסאי צריך טיפול אחר</h2>
+  <p>יש טיפול בספורטאים, ויש טיפול בטניסאים. וזה טיפול שונה לגמרי:</p>
   <div class="cards">
-   <div class="card"><b>מנוחה מרגיעה, אבל לא מחזקת</b><p>המנוחה מורידה את הכאב. אבל הרקמה לא חוזרת לבד לעומס של משחק מלא, ולכן המשחק האינטנסיבי הראשון מחזיר הכול.</p></div>
+   <div class="card"><b>טניס מעמיס אחרת</b><p>מאות הגשות מעל הראש, עצירות ושינויי כיוון בכל נקודה, וצד אחד של הגוף שעובד הרבה יותר מהשני. טיפול שלא מתייחס לזה מטפל בכאב, לא בסיבה.</p></div>
    <div class="card"><b>מטפלים רק במקום שכואב</b><p id="why2">הרבה פעמים האזור שכואב עושה עבודה של חוליה אחרת בשרשרת: הירך, הליבה או השכמה. אם לא מטפלים בה, הכאב חוזר.</p></div>
-   <div class="card"><b>חוזרים בבת אחת</b><p>מאפס ישר לשלושה משחקים בשבוע. הגוף צריך חזרה הדרגתית, כמו שמקצוענים עושים אחרי פציעה.</p></div>
+   <div class="card"><b>חוזרים בבת אחת</b><p>המנוחה מורידה את הכאב, אבל לא מחזירה לבד את היכולת לעמוד בעומס של משחק. מאפס ישר לשלושה משחקים בשבוע, וזה חוזר.</p></div>
   </div>
 </div></section>
 <section class="band l"><div class="wrap">
@@ -292,6 +294,14 @@ if (H) {
  document.getElementById('h1').innerHTML = H.h1; document.getElementById('sub').textContent = H.sub; document.getElementById('why2').textContent = H.why2;
  var t3 = document.getElementById('tip3'); t3.querySelector('b').textContent = H.tip3[0]; t3.querySelector('p').textContent = H.tip3[1];
 }
+/* התאמת מסר למודעה: ?m=tvs ("טיפול בספורטאים ≠ טיפול בטניסאים") */
+var MSG = {
+ tvs: { h1:'הכאב חוזר אחרי כל טיפול? <span>זה לא באשמתכם.</span>',
+  sub:'יש טיפול בספורטאים, ויש טיפול בטניסאים. אני ים ברוכין, ספורטתרפיסט שמתמחה בטניסאים, ואני מכיר את הפציעות האלה מבפנים, כשחקן וכמטפל: מרפק, כתף, גב, ירך, ברך, קרסול ושורש כף היד.' }
+};
+var M = MSG[qs.get('m')||''];
+if (M && !H) { document.getElementById('h1').innerHTML = M.h1; document.getElementById('sub').textContent = M.sub; }
+[].forEach.call(document.querySelectorAll('.vid'), function(v){ v.addEventListener('click', function(){ if (window.track) track('guide_click',{area:v.getAttribute('data-area')}); }); });
 /* המלצות ששייכות לפציעה מסוימת: מוצגות רק בגרסה שלה, ראשונות */
 /* בגרסה לפי אזור: ההדרכות של אותו אזור ראשונות */
 [].slice.call(document.querySelectorAll('.vid[data-area="'+P+'"]')).reverse().forEach(function(v){ v.parentNode.insertBefore(v, v.parentNode.firstChild); });
@@ -312,6 +322,8 @@ var Q = [
 ];
 var A = {}; var i = 0;
 if (AREA_OF[P]) A.area = AREA_OF[P];
+/* מי שהתחיל ויצא, ממשיך מאיפה שעצר (עד 3 ימים). שם וטלפון לא נשמרים */
+try { var sv = JSON.parse(localStorage.getItem('tq')||'null'); if (sv && sv.i > 0 && Date.now() - sv.t < 3*864e5) { A = sv.A || {}; i = Math.min(sv.i, Q.length-1); } } catch(e){}
 var stepsEl = document.getElementById('steps'), next = document.getElementById('next'), back = document.getElementById('back'), bar = document.getElementById('qbar');
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -322,6 +334,7 @@ function render(){
   stepsEl.innerHTML = '<div class="qstep"><h3>איך אני חוזר אליכם?</h3><p class="hint">אני חוזר בעצמי, בשעות הפעילות.</p>'+
    '<label class="fld"><span>שם</span><input id="f_name" autocomplete="name" required></label>'+
    '<label class="fld"><span>טלפון</span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></label>'+
+   '<p class="hint" style="margin:-4px 0 12px">🔒 הפרטים נשארים אצלי, ואני משתמש בהם רק כדי לחזור אליכם.</p>'+
    '<div class="fld"><span>מתי נוח שאתקשר?</span><div class="opts" id="f_time">'+['בוקר','צהריים','ערב'].map(function(o){return '<button type="button" aria-pressed="'+(A.callTime===o)+'">'+o+'</button>'}).join('')+'</div></div>'+
    '<label class="fld"><span>משהו שחשוב לכם שאדע? (לא חובה)</span><textarea id="f_note" rows="2"></textarea></label>'+
    '<label class="chk"><input type="checkbox" id="f_ok"><span>אני מאשר/ת שים ברוכין ישמור את הפרטים והתשובות כדי לחזור אליי בנוגע לטיפול, לפי <a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</span></label>'+
@@ -354,8 +367,9 @@ function render(){
   } else { A[q.k] = v; delete A[q.k+'Other']; b.setAttribute('aria-pressed','true'); setTimeout(go, 180); }
  };
 }
-function go(){ if (i===0 && window.track) track('quiz_start',{p:P}); i++; render(); document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'}); }
-back.onclick = function(){ if(i>0){ i--; render(); } };
+function save(){ try { localStorage.setItem('tq', JSON.stringify({A:A, i:i, t:Date.now()})); } catch(e){} }
+function go(){ if (i===0 && window.track) track('quiz_start',{p:P}); i++; save(); render(); document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'}); }
+back.onclick = function(){ if(i>0){ i--; save(); render(); } };
 next.onclick = function(){ if (Q[i].form) submit(); else go(); };
 
 function tier(){
@@ -390,7 +404,7 @@ function submit(){
   utm_source:qs.get('utm_source')||'', utm_campaign:qs.get('utm_campaign')||'', utm_content:qs.get('utm_content')||'', fbclid:qs.get('fbclid')?'1':'' });
  try { if (window.track) { track('lead_submit',{tier:T,area:A.area}); if (window.fbq) { fbq('track','Lead',{content_name:A.area}); if (T==='A') fbq('trackCustom','QualifiedLead',{area:A.area}); } } } catch(e){}
  var waLink = 'https://wa.me/'+WA+'?text='+encodeURIComponent(summary());
- function done(){ showDone(T, waLink); }
+ function done(){ try { localStorage.removeItem('tq'); } catch(e){} showDone(T, waLink); }
  if (!LEAD_URL) { done(); return; }
  fetch(LEAD_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) })
   .then(done, function(){ done(); });
@@ -409,8 +423,10 @@ function showDone(T, waLink){
  }
  html += '<div class="cta">'+(guide && T!=='R' ? '<a class="btn" href="'+guide+'" target="_blank" rel="noopener">▶ להדרכה ביוטיוב</a>' : '')+
   (!LEAD_URL || T==='A' ? '<a class="btn wa-btn" href="'+waLink+'">'+(LEAD_URL?'רוצים להקדים? כתבו לי בוואטסאפ':'שלחו לי את התשובות בוואטסאפ')+'</a>' : '')+'</div>'+
-  (!LEAD_URL ? '<p style="font-size:15px;color:var(--mut);margin-top:10px">לחיצה אחת, וההודעה כבר מוכנה עם התשובות שלכם.</p>' : '')+'</div>';
+  (!LEAD_URL ? '<p style="font-size:15px;color:var(--mut);margin-top:10px">לחיצה אחת, וההודעה כבר מוכנה עם התשובות שלכם.</p>' : '')+
+  '<p style="font-size:15.5px;margin-top:16px">בינתיים, באינסטגרם שלי יש עוד טיפים לטניסאים: <a href="https://www.instagram.com/yambruhin/" target="_blank" rel="noopener" id="igf">עקבו אחריי ◂</a></p></div>';
  stepsEl.innerHTML = html;
+ var ig = document.getElementById('igf'); if (ig) ig.onclick = function(){ if (window.track) track('ig_follow_click',{tier:T}); };
 }
 render();
 /* הכפתור הקבוע נעלם כשהשאלון על המסך, ואחרי השליחה */
