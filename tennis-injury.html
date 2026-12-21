@@ -17,7 +17,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/page.css">
 <style>
-<style>
 .lhero{background:radial-gradient(ellipse at 50% 0%,#565b8c 0%,var(--navy) 55%,var(--navy-d) 100%);color:#fff;padding:96px 0 0;overflow:hidden}
 .lhero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:end}
 .tag{display:inline-block;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
@@ -90,7 +89,22 @@
 .final{background:linear-gradient(160deg,var(--navy),var(--navy-d));color:#fff;border-radius:24px;padding:28px 24px;text-align:center;margin:38px 0 6px}
 .final h2{color:#fff;justify-content:center;margin:0 0 8px}
 .final p{opacity:.9;margin:0 0 16px}
-@media (max-width:820px){.nb-name span{display:none}}
+main{padding:0}
+.band{padding:46px 0}
+.band>.wrap>h2:first-child{margin-top:0}
+.band.l{background:var(--lav-l)}
+.band.d{background:radial-gradient(ellipse at 50% 0%,#4f5484 0%,var(--navy) 55%,var(--navy-d) 100%);color:#fff}
+.band.d h2{color:#fff}.band.d h2 .ic{background:#ffffff1f}
+.band.d p{color:#ffffffe6}
+.band.d .card,.band.d .steps div,.band.d .fit .box{background:#ffffff12;border-color:#ffffff2e;color:#fff;box-shadow:none}
+.band.d .card b,.band.d .steps b{color:var(--lav)}
+.band.d .card p{color:#ffffffd9}
+.band.d .steps div:before{background:var(--lav);color:var(--navy-d)}
+.band.d .fit .yes h3{color:#86e8b0}.band.d .fit .no h3{color:#ffb3a7}
+.band.d details{border-color:#ffffff2e}.band.d summary{color:#fff}.band.d details p{color:#ffffffcc}
+.band.l .loop li,.band.l .tip,.band.l .box{box-shadow:0 4px 16px #3e42651a}
+.band .final{margin:0}
+@media (max-width:820px){.nb-name span{display:none}.band{padding:38px 0}}
 </style>
 </head>
 <body>
@@ -113,8 +127,7 @@
 </header>
 
 <main id="content">
- <div class="wrap">
-
+<section class="band l"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">🙋‍♂️</span>הייתי בדיוק שם</h2>
   <p>שיחקתי טניס תחרותי מגיל 8 והגעתי למקום שני בארץ. בדרך עברתי פציעות בכף היד, במרפק, בכתף ובברכיים. אז אני יודע איך זה נראה מהצד של השחקן:</p>
   <ul class="loop" id="loop">
@@ -124,14 +137,16 @@
    <li>נחים שבועיים, חוזרים, ואחרי שלושה משחקים זה שוב שם</li>
   </ul>
   <p class="punch">הכאב הוא לא הבעיה היחידה. הבעיה היא שהתרגלתם אליו.</p>
-
+</div></section>
+<section class="band d"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">🔁</span>למה זה חוזר (ומה אף אחד לא בודק)</h2>
   <div class="cards">
    <div class="card"><b>מנוחה מרגיעה, אבל לא מחזקת</b><p>המנוחה מורידה את הכאב. אבל הרקמה לא חוזרת לבד לעומס של משחק מלא, ולכן המשחק האינטנסיבי הראשון מחזיר הכול.</p></div>
    <div class="card"><b>מטפלים רק במקום שכואב</b><p id="why2">הרבה פעמים האזור שכואב עושה עבודה של חוליה אחרת בשרשרת: הירך, הליבה או השכמה. אם לא מטפלים בה, הכאב חוזר.</p></div>
    <div class="card"><b>חוזרים בבת אחת</b><p>מאפס ישר לשלושה משחקים בשבוע. הגוף צריך חזרה הדרגתית, כמו שמקצוענים עושים אחרי פציעה.</p></div>
   </div>
-
+</div></section>
+<section class="band l"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">✅</span>מה אפשר לעשות כבר מהמשחק הבא</h2>
   <div class="tips" id="tips">
    <div class="tip"><b>כלל הבוקר שאחרי</b><p>תבדקו איך זה מרגיש בבוקר שאחרי משחק. אם הכאב חזר לרמה שהייתה לפני, העומס היה בסדר. אם הוא גבוה יותר, זה היה יותר מדי, ובפעם הבאה מורידים קצת.</p></div>
@@ -139,14 +154,16 @@
    <div class="tip" id="tip3"><b>לחמם את השרשרת, לא רק את היד</b><p>לפני משחק: כמה דקות של תנועה לירכיים, לגב העליון ולשכמות, ורק אחר כך מכות. ככה העומס מתחלק ולא נופל על מקום אחד.</p></div>
   </div>
   <p>אם עשיתם את כל זה, וזה עדיין חוזר, כנראה שצריך להבין מה קורה אצלכם ספציפית. זה בדיוק מה שאני עושה.</p>
-
+</div></section>
+<section class="band d"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">🧭</span>איך זה עובד אצלי</h2>
   <div class="steps">
    <div><span><b>קודם מבינים למה.</b> אני בודק את האזור שכואב, אבל גם את כל השרשרת: איך אתם זזים, מגישים, עוצרים ומשנים כיוון. אני מסתכל על זה גם כמטפל וגם כשחקן.</span></div>
    <div><span><b>מורידים את הכאב.</b> בטיפול אני משלב עבודה ידנית ואוסטאופתית, דיקור וכוסות רוח, לפי מה שנכון לכם. לא אותו פרוטוקול לכולם.</span></div>
    <div><span><b>מחזירים אתכם למגרש.</b> אתם יוצאים עם תרגילים קצרים לבית ועם תוכנית חזרה הדרגתית: מתי לשחק, כמה, ומה לעשות כשמשהו מרגיש לא טוב.</span></div>
   </div>
-
+</div></section>
+<section class="band l"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">💬</span>מה מטופלים כתבו לי</h2>
   <div class="proof" tabindex="0" aria-label="הודעות ממטופלים">
    <img src="img/t10.jpg" alt="הודעה ממטופל: מכאבים מגבילים לכמעט כלום" loading="lazy">
@@ -157,13 +174,15 @@
    <img src="img/t11.jpg" alt="הודעה ממטופל: הרבה פחות כאב בגב" loading="lazy">
    <img src="img/t06.jpg" alt="הודעה ממטופל אחרי הטיפול הראשון" loading="lazy">
   </div>
-
+</div></section>
+<section class="band d"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">🎯</span>אני לא מתאים לכולם, וזה בסדר</h2>
   <div class="fit">
    <div class="box yes"><h3>✓ זה בשבילכם אם</h3><ul><li>אתם משחקים טניס, או רוצים לחזור לשחק</li><li>הכאב חוזר, או לא עובר כבר כמה שבועות</li><li>אתם מוכנים לתת לזה 10 דקות ביום בבית</li><li>אתם יכולים להגיע לחולון</li></ul></div>
    <div class="box no"><h3>✗ פחות בשבילכם אם</h3><ul><li>אתם מחפשים טיפול אחד שיעלים הכול</li><li>הכאב התחיל אחרי נפילה או מכה חזקה (קודם רופא)</li><li>אין לכם זמן לתרגל בין הטיפולים</li></ul></div>
   </div>
-
+</div></section>
+<section class="band l"><div class="wrap">
   <h2 id="quiz-h"><span class="ic" aria-hidden="true">📝</span>בואו נבין את המצב שלכם</h2>
   <p>כמה שאלות קצרות, בלחיצה אחת כל אחת. אני קורא כל תשובה בעצמי, ואם אני חושב שאני יכול לעזור, אני חוזר אליכם.</p>
   <form class="quiz" id="quiz" novalidate>
@@ -171,7 +190,8 @@
    <div id="steps"></div>
    <div class="qnav" id="qnav"><button type="button" class="back" id="back">→ חזרה</button><button type="button" class="btn" id="next">המשך ◂</button></div>
   </form>
-
+</div></section>
+<section class="band d"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">❓</span>מה שואלים אותי הכי הרבה</h2>
   <details><summary>כבר הייתי בפיזיותרפיה. מה שונה אצלך?</summary><p>ייתכן שהטיפול עזר, אבל החלק של החזרה לעומס של טניס היה חסר. אני שם דגש בדיוק על זה, ומסתכל על הגוף כמו שחקן: הגשה, עצירות ושינויי כיוון. לא רק על האזור שכואב.</p></details>
   <details><summary>צריך להפסיק לשחק?</summary><p>ברוב המקרים לא. מתאימים את העומס, ולא עוצרים לגמרי. נבנה את זה ביחד לפי מה שהגוף שלכם מסוגל כרגע.</p></details>
@@ -179,7 +199,8 @@
   <details><summary>כמה זה עולה?</summary><p>טיפול של 50-60 דקות עולה 400 ₪. בסדרת טיפולים יש הנחה.</p></details>
   <details><summary>איפה זה?</summary><p>הכישור 30, קומה 8, חולון. בקליניקה יש חדר כושר, אז את החלק של התרגילים עושים ביחד באותו מפגש.</p></details>
   <details><summary>מה קורה אחרי שממלאים?</summary><p>אני עובר על התשובות וחוזר אליכם בטלפון או בוואטסאפ, בשעות הפעילות (א'-ה' 07:00-19:00, ו' עד 14:30). שיחה קצרה, בלי התחייבות.</p></details>
-
+</div></section>
+<section class="band l"><div class="wrap">
   <div class="final">
    <h2>לשחק בלי לחשוב על הכאב</h2>
    <p>זה מה שאני רוצה בשבילכם. אם זה חוזר כבר יותר מדי פעמים, בואו נבין למה.</p>
@@ -187,7 +208,7 @@
    <p class="sign" style="color:#fff;margin:14px 0 0">ים</p>
   </div>
   <p class="note">המידע בעמוד הוא מידע כללי ואינו מחליף אבחון רפואי. אם הכאב הופיע אחרי חבלה, או שיש נפיחות משמעותית, חום או נימול, צריך לפנות קודם לרופא.</p>
- </div>
+</div></section>
 </main>
 
 <footer>
