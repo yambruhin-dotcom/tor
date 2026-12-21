@@ -173,7 +173,7 @@ main{padding:0}
    <img src="img/t10.jpg" alt="הודעה ממטופל: מכאבים מגבילים לכמעט כלום" loading="lazy">
    <img src="img/t07.jpg" alt="הודעה ממטופל: לא רע ל-2 טיפולים בכאבים של שנים" loading="lazy">
    <img src="img/t14.jpg" alt="הודעה ממטופלת: כבר בטיפול הראשון התחילה הקלה" loading="lazy">
-   <img src="img/t09.jpg" alt="הודעה ממטופל: הכאב בברכיים השתפר" loading="lazy">
+   <img src="img/t09.jpg" alt="הודעה ממטופל: הכאב בברכיים השתפר" loading="lazy" data-only="knee">
    <img src="img/t15.jpg" alt="הודעה ממטופלת: קמתי בלי כאב בכלל" loading="lazy">
    <img src="img/t11.jpg" alt="הודעה ממטופל: הרבה פחות כאב בגב" loading="lazy">
    <img src="img/t06.jpg" alt="הודעה ממטופל אחרי הטיפול הראשון" loading="lazy">
@@ -253,6 +253,8 @@ if (H) {
  document.getElementById('h1').innerHTML = H.h1; document.getElementById('sub').textContent = H.sub; document.getElementById('why2').textContent = H.why2;
  var t3 = document.getElementById('tip3'); t3.querySelector('b').textContent = H.tip3[0]; t3.querySelector('p').textContent = H.tip3[1];
 }
+/* המלצות ששייכות לפציעה מסוימת: מוצגות רק בגרסה שלה, ראשונות */
+[].forEach.call(document.querySelectorAll('.proof [data-only]'), function(im){ if (im.getAttribute('data-only') === P) im.parentNode.insertBefore(im, im.parentNode.firstChild); else im.remove(); });
 var GUIDE = { 'מרפק':'https://youtu.be/2hl6v1ALYL0', 'כתף':'https://youtu.be/OORWJroWaXE', 'ברך':'https://youtu.be/ypjJOshKJZ0' };
 var AREA_OF = { elbow:'מרפק', shoulder:'כתף', knee:'ברך' };
 
