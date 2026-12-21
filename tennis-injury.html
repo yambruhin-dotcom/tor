@@ -48,6 +48,10 @@
 .opts button{font:inherit;font-size:16.5px;font-weight:600;text-align:right;background:var(--bg);border:2px solid #e3e5f4;border-radius:14px;padding:13px 16px;cursor:pointer;color:var(--ink)}
 .opts button:hover{border-color:var(--lav)}
 .opts button[aria-pressed=true]{border-color:var(--navy);background:var(--lav-l)}
+.opts.multi button{display:flex;align-items:center;gap:10px}
+.opts.multi button:before{content:"";flex:none;width:20px;height:20px;border:2px solid #b9bce0;border-radius:6px;background:#fff}
+.opts.multi button[aria-pressed=true]:before{content:"✓";background:var(--navy);border-color:var(--navy);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}
+.qdetail{margin:14px 0 0}.qdetail span{font-weight:600;font-size:15px}
 .qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .qnav .back{font:inherit;background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px}
 .qnav .btn{border:0;cursor:pointer;font-family:inherit}
@@ -258,7 +262,7 @@ var Q = [
  {k:'impact', t:'מה זה עושה לטניס שלכם?', o:['הפסקתי לשחק בגלל זה','משחק, אבל עם כאב','כואב בעיקר אחרי משחק','אני לא משחק טניס']},
  {k:'level', t:'איך הייתם מגדירים את עצמכם על המגרש?', o:['מתחיל','חובבן, משחק באופן קבוע','ליגה או תחרותי','שחקן נוער (הורה ממלא)']},
  {k:'freq', t:'כמה פעמים בשבוע אתם משחקים (או שיחקתם לפני זה)?', o:['פחות מפעם בשבוע','פעם בשבוע','2-3 פעמים','4 פעמים ומעלה']},
- {k:'tried', t:'מה כבר ניסיתם?', h:'אפשר לבחור כמה', m:1, o:['עוד לא ניסיתי כלום','מנוחה','פיזיותרפיה','זריקה','כדורים נגד כאב','טיפול אחר']},
+ {k:'tried', t:'מה כבר ניסיתם?', h:'אפשר לסמן כמה תשובות', m:1, detail:'רוצים לפרט? מה ניסיתם, כמה זמן, ומה עזר ומה לא (לא חובה)', o:['עוד לא ניסיתי כלום','מנוחה','פיזיותרפיה','זריקה','כדורים נגד כאב','טיפול אחר']},
  {k:'flags', t:'משהו מאלה נכון לגביכם?', h:'חשוב לי לוודא שזה בטוח. אפשר לבחור כמה', m:1, none:'אף אחד מאלה', o:['זה התחיל אחרי נפילה או מכה','יש נפיחות משמעותית או חום באזור','יש נימול או חולשה שיורדים לאצבעות','כאב חזק בלילה ובמנוחה','אף אחד מאלה']},
  {k:'city', t:'מאיפה אתם?', o:['חולון או בת ים','ראשון לציון','תל אביב, רמת גן או גבעתיים','שאר גוש דן והשפלה','רחוק יותר']},
  {k:'when', t:'מתי הייתם רוצים להתחיל לטפל בזה?', o:['השבוע','בשבועיים הקרובים','רק בודק אפשרויות']},
@@ -287,7 +291,9 @@ function render(){
  }
  var sel = A[q.k];
  stepsEl.innerHTML = '<div class="qstep"><h3>'+esc(q.t)+'</h3>'+(q.h?'<p class="hint">'+esc(q.h)+'</p>':'<p class="hint">&nbsp;</p>')+
-  '<div class="opts">'+q.o.map(function(o){var on = q.m ? (sel||[]).indexOf(o)>-1 : sel===o; return '<button type="button" aria-pressed="'+on+'">'+esc(o)+'</button>'}).join('')+'</div></div>';
+  '<div class="opts'+(q.m?' multi':'')+'">'+q.o.map(function(o){var on = q.m ? (sel||[]).indexOf(o)>-1 : sel===o; return '<button type="button" aria-pressed="'+on+'">'+esc(o)+'</button>'}).join('')+'</div>'+
+  (q.detail ? '<label class="fld qdetail"><span>'+esc(q.detail)+'</span><textarea id="q_detail" rows="3" placeholder="למשל: 6 טיפולי פיזיותרפיה לפני שנה, עזר לחודש ואז חזר">'+esc(A[q.k+'Note']||'')+'</textarea></label>' : '')+'</div>';
+ var qd = document.getElementById('q_detail'); if (qd) qd.oninput = function(){ A[q.k+'Note'] = this.value.trim(); };
  next.textContent = 'המשך ◂';
  next.style.display = q.m ? '' : 'none';
  next.disabled = q.m ? !(sel && sel.length) : false;
@@ -316,7 +322,7 @@ function summary(){
  return 'היי ים, מילאתי את השאלון באתר 🎾\n'+
   'אזור: '+A.area+' | כמה זמן: '+A.duration+'\n'+
   'טניס: '+A.impact+' | רמה: '+A.level+' | '+A.freq+' בשבוע\n'+
-  'ניסיתי: '+(A.tried||[]).join(', ')+'\n'+
+  'ניסיתי: '+(A.tried||[]).join(', ')+(A.triedNote?' ('+A.triedNote+')':'')+'\n'+
   'גר ב: '+A.city+' | להתחיל: '+A.when+(A.note?'\nהערה: '+A.note:'');
 }
 function whenBack(){
