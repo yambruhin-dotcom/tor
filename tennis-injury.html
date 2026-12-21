@@ -118,6 +118,25 @@ main{padding:0}
 .band.l .loop li,.band.l .tip,.band.l .box{box-shadow:0 4px 16px #3e42651a}
 .band .final{margin:0}
 @media (max-width:820px){.nb-name span{display:none}.band{padding:38px 0}}
+/* תהליך בשלושה צעדים, מתחת לפתיחה */
+.flow{background:var(--navy-d);color:#fff;padding:14px 0}
+.flow ol{list-style:none;margin:0 auto;padding:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;counter-reset:f}
+.flow li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:6px 14px 6px 8px}
+.flow li:before{counter-increment:f;content:counter(f);width:24px;height:24px;border-radius:50%;background:var(--lav);color:var(--navy-d);font-weight:800;display:grid;place-items:center;font-size:14px;flex:none}
+.flow a{color:#fff}
+.midcta{text-align:center;margin:22px 0 0}
+.midcta small{display:block;margin-top:6px;font-size:14px;color:var(--mut)}
+/* כפתור קבוע בתחתית המסך בטלפון */
+.sticky{display:none}
+@media (max-width:820px){
+ .nav .nb-book{display:none}
+ .sticky{display:block;position:fixed;right:0;left:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#2f3350f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #ffffff26;transition:transform .25s}
+ .sticky a{display:block;text-align:center;background:var(--lav);color:var(--navy-d);font-weight:800;font-size:17px;text-decoration:none;border-radius:999px;padding:13px 16px}
+ .sticky a small{font-weight:500;font-size:14px;opacity:.85}
+ .sticky.off{transform:translateY(110%)}
+ body{padding-bottom:76px}
+ .flow li{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -138,6 +157,7 @@ main{padding:0}
   <img src="img/yam-cut.webp" alt="ים ברוכין">
  </div>
 </header>
+<div class="flow"><ol aria-label="איך זה עובד"><li>קוראים כמה דקות</li><li><a href="#quiz">שאלון התאמה קצר</a></li><li>אני חוזר אליכם</li></ol></div>
 
 <main id="content">
 <section class="band l" id="about"><div class="wrap">
@@ -176,6 +196,7 @@ main{padding:0}
    <a class="vid" data-area="knee" href="https://youtu.be/ypjJOshKJZ0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/ypjJOshKJZ0/hqdefault.jpg" alt="" loading="lazy"><span><b>ברך</b>פציעות ברך בטניס: הסיבות והפתרונות</span></a>
   </div>
   <p>אם עשיתם את כל זה, וזה עדיין חוזר, כנראה שצריך להבין מה קורה אצלכם ספציפית. זה בדיוק מה שאני עושה, ובשאלון בהמשך הדף אפשר לבדוק אם זה מתאים לכם.</p>
+  <div class="midcta"><a class="btn" href="#quiz">לבדיקת התאמה לטיפול ◂</a><small>2 דקות, בלי התחייבות</small></div>
 </div></section>
 <section class="band d"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">🧭</span>איך זה עובד אצלי</h2>
@@ -194,6 +215,7 @@ main{padding:0}
    <img src="img/t09.jpg" alt="הודעה ממטופל: הכאב בברכיים השתפר" loading="lazy" data-only="knee">
    <img src="img/t15.jpg" alt="הודעה ממטופלת: קמתי בלי כאב בכלל" loading="lazy">
   </div>
+  <div class="midcta"><a class="btn" href="#quiz">רוצים לבדוק אם זה מתאים גם לכם? ◂</a></div>
 </div></section>
 <section class="band d"><div class="wrap">
   <h2><span class="ic" aria-hidden="true">🎯</span>אני לא מתאים לכולם, וזה בסדר</h2>
@@ -203,7 +225,7 @@ main{padding:0}
   </div>
 </div></section>
 <section class="band l"><div class="wrap">
-  <h2 id="quiz-h"><span class="ic" aria-hidden="true">📝</span>בואו נבין את המצב שלכם</h2>
+  <h2 id="quiz-h"><span class="ic" aria-hidden="true">📝</span>בדיקת התאמה לטיפול</h2>
   <p>כמה שאלות קצרות, בלחיצה אחת כל אחת. אני קורא כל תשובה בעצמי, ואם אני חושב שאני יכול לעזור, אני חוזר אליכם.</p>
   <form class="quiz" id="quiz" novalidate>
    <div class="qbar" aria-hidden="true"><i id="qbar"></i></div>
@@ -230,6 +252,7 @@ main{padding:0}
   <p class="note">המידע בעמוד הוא מידע כללי ואינו מחליף אבחון רפואי. אם הכאב הופיע אחרי חבלה, או שיש נפיחות משמעותית, חום או נימול, צריך לפנות קודם לרופא.</p>
 </div></section>
 </main>
+<div class="sticky" id="sticky"><a href="#quiz">בדיקת התאמה לטיפול <small>· 2 דקות</small> ◂</a></div>
 
 <footer>
  <div>ים ברוכין, ספורטתרפיסט · הכישור 30, קומה 8, חולון</div>
@@ -393,6 +416,11 @@ function showDone(T, waLink){
  stepsEl.innerHTML = html;
 }
 render();
+/* הכפתור הקבוע נעלם כשהשאלון על המסך, ואחרי השליחה */
+var sticky = document.getElementById('sticky'), quizSec = document.getElementById('quiz');
+function stickyCheck(){ var r = quizSec.getBoundingClientRect(), h = window.innerHeight; sticky.classList.toggle('off', !!document.querySelector('.done') || (r.top < h*0.8 && r.bottom > 80)); }
+if (sticky) { window.addEventListener('scroll', stickyCheck, {passive:true}); window.addEventListener('resize', stickyCheck); stickyCheck(); }
+sticky && sticky.querySelector('a').addEventListener('click', function(){ if (window.track) track('sticky_cta',{p:P}); });
 })();
 </script>
 <script src="js/site.js"></script>
