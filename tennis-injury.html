@@ -276,6 +276,13 @@ var WA = '972543166145';
 
 var qs = new URLSearchParams(location.search);
 var P = qs.get('p') || '';
+/* כניסה מהמודעה תמיד מראש העמוד: הדפדפן (במיוחד של אינסטגרם/פייסבוק) לא משחזר גלילה קודמת */
+if (!location.hash) {
+ try { history.scrollRestoration = 'manual'; } catch(e){}
+ var touched = false; ['touchstart','wheel','keydown'].forEach(function(t){ addEventListener(t, function(){ touched = true; }, {once:true, passive:true}); });
+ var toTop = function(){ if (!touched && !location.hash) scrollTo(0,0); };
+ toTop(); addEventListener('DOMContentLoaded', toTop); addEventListener('load', toTop); addEventListener('pageshow', toTop);
+}
 /* משפך אנונימי לגיליון: רק שם השלב, המודעה והדף. בלי פרטים אישיים ובלי עוגיות. כל שלב נספר פעם אחת לביקור */
 var EVS = {};
 function ev(n){ if (!LEAD_URL || EVS[n]) return; EVS[n] = 1;
