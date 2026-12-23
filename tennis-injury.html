@@ -261,7 +261,7 @@ main{padding:0}
   <p class="note">המידע בעמוד הוא מידע כללי ואינו מחליף אבחון רפואי. אם הכאב הופיע אחרי חבלה, או שיש נפיחות משמעותית, חום או נימול, צריך לפנות קודם לרופא.</p>
 </div></section>
 </main>
-<div class="sticky" id="sticky"><a href="#quiz">בדיקת התאמה לטיפול ◂</a></div>
+<div class="sticky off" id="sticky"><a href="#quiz">בדיקת התאמה לטיפול ◂</a></div>
 
 <footer>
  <div>ים ברוכין, ספורטתרפיסט · הכישור 30, קומה 8, חולון</div>
@@ -452,9 +452,12 @@ function showDone(T, waLink){
 render();
 /* הכפתור הקבוע נעלם כשהשאלון על המסך, ואחרי השליחה */
 var sticky = document.getElementById('sticky'), quizSec = document.getElementById('quiz');
-function stickyCheck(){ var r = quizSec.getBoundingClientRect(), h = window.innerHeight; if (r.top < h*0.6 && r.bottom > 0) ev('02 הגיעו לשאלון'); sticky.classList.toggle('off', !!document.querySelector('.done') || (r.top < h*0.8 && r.bottom > 80)); }
+function stickyCheck(){ var r = quizSec.getBoundingClientRect(), h = window.innerHeight; if (r.top < h*0.6 && r.bottom > 0) ev('02 הגיעו לשאלון'); sticky.classList.toggle('off', !!document.querySelector('.done') || scrollY < h*0.5 || (r.top < h*0.8 && r.bottom > 80)); }
 if (sticky) { window.addEventListener('scroll', stickyCheck, {passive:true}); window.addEventListener('resize', stickyCheck); stickyCheck(); }
 ev('01 נכנסו לדף');
+/* הלחיצה על "מידע נוסף" בסטורי נמצאת בדיוק איפה שהכפתור הקבוע. הכפתור מופיע רק אחרי גלילה, ולחיצה בשנייה וחצי הראשונות נחסמת */
+var T0 = Date.now();
+[].forEach.call(document.querySelectorAll('a[href="#quiz"]'), function(a){ a.addEventListener('click', function(e){ if (Date.now() - T0 < 1500) { e.preventDefault(); e.stopPropagation(); } }, true); });
 sticky && sticky.querySelector('a').addEventListener('click', function(){ if (window.track) track('sticky_cta',{p:P}); });
 })();
 </script>
