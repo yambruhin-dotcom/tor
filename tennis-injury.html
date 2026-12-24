@@ -12,6 +12,38 @@
 <meta property="og:description" content="ים ברוכין, ספורטתרפיסט לטניסאים בחולון. הדרכות לפי סוג הפציעה ושאלון התאמה קצר.">
 <meta property="og:image" content="https://yambruhin-dotcom.github.io/tor/img/preview-injury.jpg">
 <meta name="theme-color" content="#3E4265">
+<script>
+/* כניסה מהמודעה נפתחת תמיד בראש העמוד. עד שהמבקר נוגע בדף בעצמו (גלילה או לחיצה אמיתית), כל קפיצה מוחזרת למעלה:
+   לחיצה שעוברת מהסטורי, שחזור גלילה של הדפדפן, שדה שמקבל פוקוס לבד, או #quiz בכתובת. מה שתפסנו נרשם אנונימית במשפך (99) */
+(function(){
+ var L = location, q = new URLSearchParams(L.search), fromAd = !!(q.get('utm_source') || q.get('fbclid'));
+ if (L.hash && !fromAd) return;
+ var cause = L.hash ? 'hash' : '';
+ if (L.hash) { try { history.replaceState(null, '', L.pathname + L.search); } catch(e){} }
+ try { history.scrollRestoration = 'manual'; } catch(e){}
+ var free = false, seen = Date.now(), lastDown = 0;
+ window.__jump = [];
+ function note(c){ if (window.__jump.indexOf(c) < 0) window.__jump.push(c); }
+ if (cause) note(cause);
+ function top(why){ if (free) return; if ((window.scrollY||0) > 2) { note(why); var h = document.documentElement, b = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0,0); h.style.scrollBehavior = b; } }
+ function vis(){ if (document.visibilityState === 'visible') seen = Date.now(); top('restore'); }
+ function down(){ lastDown = Date.now(); }
+ addEventListener('touchstart', down, {passive:true, capture:true}); addEventListener('pointerdown', function(e){ down(); if (e.pointerType === 'mouse') release(); }, true); addEventListener('mousedown', down, true);
+ function release(){ if (Date.now() - seen > 600) free = true; }
+ addEventListener('touchmove', release, {passive:true}); addEventListener('wheel', release, {passive:true}); addEventListener('keydown', release);
+ addEventListener('scroll', function(){ top('scroll'); }, {passive:true});
+ ['DOMContentLoaded','load','pageshow','resize','focus'].forEach(function(e){ addEventListener(e, function(){ if (e === 'pageshow') seen = Date.now(); top('restore'); }); });
+ document.addEventListener('visibilitychange', vis);
+ document.addEventListener('focusin', function(e){ if (free) return; var t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName) && Date.now() - lastDown > 800) { note('focus'); t.blur(); top('focus'); } }, true);
+ document.addEventListener('click', function(e){
+  var t = e.target; if (free || !t || !t.closest) return;
+  var a = t.closest('a[href^="#"]'), b = t.closest('button');
+  var early = Date.now() - seen < 1200, real = Date.now() - lastDown < 1000;
+  if ((a || b) && (early || !real)) { note(a ? 'tap-link' : 'tap-button'); e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (a || b) free = true;
+ }, true);
+})();
+</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -276,13 +308,6 @@ var WA = '972543166145';
 
 var qs = new URLSearchParams(location.search);
 var P = qs.get('p') || '';
-/* כניסה מהמודעה תמיד מראש העמוד: הדפדפן (במיוחד של אינסטגרם/פייסבוק) לא משחזר גלילה קודמת */
-if (!location.hash) {
- try { history.scrollRestoration = 'manual'; } catch(e){}
- var touched = false; ['touchstart','wheel','keydown'].forEach(function(t){ addEventListener(t, function(){ touched = true; }, {once:true, passive:true}); });
- var toTop = function(){ if (!touched && !location.hash) scrollTo(0,0); };
- toTop(); addEventListener('DOMContentLoaded', toTop); addEventListener('load', toTop); addEventListener('pageshow', toTop);
-}
 /* משפך אנונימי לגיליון: רק שם השלב, המודעה והדף. בלי פרטים אישיים ובלי עוגיות. כל שלב נספר פעם אחת לביקור */
 var EVS = {};
 function ev(n){ if (!LEAD_URL || EVS[n]) return; EVS[n] = 1;
@@ -455,9 +480,8 @@ var sticky = document.getElementById('sticky'), quizSec = document.getElementByI
 function stickyCheck(){ var r = quizSec.getBoundingClientRect(), h = window.innerHeight; if (r.top < h*0.6 && r.bottom > 0) ev('02 הגיעו לשאלון'); sticky.classList.toggle('off', !!document.querySelector('.done') || scrollY < h*0.5 || (r.top < h*0.8 && r.bottom > 80)); }
 if (sticky) { window.addEventListener('scroll', stickyCheck, {passive:true}); window.addEventListener('resize', stickyCheck); stickyCheck(); }
 ev('01 נכנסו לדף');
-/* הלחיצה על "מידע נוסף" בסטורי נמצאת בדיוק איפה שהכפתור הקבוע. הכפתור מופיע רק אחרי גלילה, ולחיצה בשנייה וחצי הראשונות נחסמת */
-var T0 = Date.now();
-[].forEach.call(document.querySelectorAll('a[href="#quiz"]'), function(a){ a.addEventListener('click', function(e){ if (Date.now() - T0 < 1500) { e.preventDefault(); e.stopPropagation(); } }, true); });
+/* דיווח אנונימי: אם המנגנון שבראש הדף תפס קפיצה, נרשם במשפך מה גרם לה */
+setTimeout(function(){ if (window.__jump && window.__jump.length) ev('99 קפיצה נחסמה: ' + window.__jump.join('+')); }, 4000);
 sticky && sticky.querySelector('a').addEventListener('click', function(){ if (window.track) track('sticky_cta',{p:P}); });
 })();
 </script>
